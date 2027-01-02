@@ -1,0 +1,99 @@
+:root {
+  --paper: #f9f9f9;
+  --surface: #fff;
+  --ink: #1f1f1f;
+  --secondary: #636366;
+  --line: #e1e1e6;
+  --link: #104fae;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #000;
+    --surface: #1c1c1e;
+    --ink: #fff;
+    --secondary: #b5b5b5;
+    --line: #393939;
+    --link: #8dbbff;
+  }
+}
+body {
+  max-width: 40rem;
+  margin: auto;
+  padding: clamp(2rem, 8vh, 5rem) 20px 2rem;
+  background: var(--paper);
+  color: var(--ink);
+  font: 1.0625rem/1.5 system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+svg { flex: none; }
+h1, h2, p { margin: 0; }
+h1 {
+  font-size: clamp(1.75rem, 5vw, 2.25rem);
+  line-height: 1.1;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+h2 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.25;
+  margin-bottom: 12px;
+}
+header p { margin-top: 4px; }
+header p, footer, .hint {
+  color: var(--secondary);
+  font-size: .9375rem;
+}
+a {
+  display: inline-block;
+  padding-block: 10px;
+  min-height: 24px;
+  max-width: 100%;
+  color: var(--link);
+  text-underline-offset: .2em;
+}
+:focus-visible { outline: 3px solid var(--link); }
+section { margin-top: 28px; }
+.questions {
+  background: var(--surface);
+  border-radius: 24px;
+  padding-inline: 16px;
+}
+details + details { border-top: 1px solid var(--line); }
+summary {
+  display: flex;
+  list-style: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  font-weight: 500;
+  line-height: 1.35;
+  padding-block: 16px;
+  cursor: pointer;
+}
+summary::-webkit-details-marker { display: none; }
+summary::after {
+  content: "";
+  flex: none;
+  width: 8px;
+  height: 8px;
+  margin-right: 4px;
+  border-right: 2px solid var(--secondary);
+  border-bottom: 2px solid var(--secondary);
+  transform: rotate(45deg) translate(-2px, -2px);
+}
+details[open] summary::after { transform: rotate(225deg); }
+details[open] summary { padding-bottom: 8px; }
+details p { padding-bottom: 12px; }
+details p:last-child { padding-bottom: 20px; }
+footer { margin-top: 16px; hyphens: auto; }
+@media (max-width: 22rem) {
+  header { flex-direction: column; align-items: start; }
+  h1 { font-size: min(1.75rem, 14vw); }
+}
